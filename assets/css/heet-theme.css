@@ -1,0 +1,95 @@
+/* HeetDevLab shared theme — tokens copied from main site (heetdevlab.github.io, main-new).
+   Loaded last on every page; remaps legacy variables so existing tool/article
+   styles follow the main-site light/dark theme without changing their logic. */
+:root{color-scheme:light dark;
+  --blue:#1d6ff2;--blue-dark:#0f4fd0;--cyan:#38b6ff;--violet:#7c5cff;--teal:#0db39a;
+  --accent:#1d6ff2;--accent2:#38b6ff;--accent-soft:rgba(29,111,242,.12);
+  --bg:#f7faff;--surface:#eef4fd;--card:#ffffff;--ink:#0d1d3d;--muted:#54678c;--line:#dfe9f7;
+  --nav:rgba(247,250,255,.82);--glass:rgba(255,255,255,.66);
+  --shadow:0 28px 56px -26px rgba(13,55,140,.35);--shadow-sm:0 12px 30px -16px rgba(13,55,140,.3);
+  --radius:20px;--ease:cubic-bezier(.22,.9,.28,1);--spring:cubic-bezier(.34,1.45,.4,1);
+  /* legacy aliases used by older WebTools/Blog styles */
+  --panel:var(--card);--panel2:var(--surface);--text:var(--ink);--subtle:var(--muted);--soft:var(--muted);--lime:var(--teal)}
+@media(prefers-color-scheme:dark){:root{--bg:#050e21;--surface:#091731;--card:#0a1a38;--ink:#ebf2fe;--muted:#a4b7da;--line:#1b2f55;
+  --nav:rgba(5,14,33,.82);--glass:rgba(13,30,62,.6);
+  --shadow:0 28px 56px -24px rgba(0,0,0,.75);--shadow-sm:0 12px 30px -16px rgba(0,0,0,.65)}}
+html[data-theme="light"]{color-scheme:light;--bg:#f7faff;--surface:#eef4fd;--card:#fff;--ink:#0d1d3d;--muted:#54678c;--line:#dfe9f7;--nav:rgba(247,250,255,.82);--glass:rgba(255,255,255,.66);--shadow:0 28px 56px -26px rgba(13,55,140,.35);--shadow-sm:0 12px 30px -16px rgba(13,55,140,.3)}
+html[data-theme="dark"]{color-scheme:dark;--bg:#050e21;--surface:#091731;--card:#0a1a38;--ink:#ebf2fe;--muted:#a4b7da;--line:#1b2f55;--nav:rgba(5,14,33,.82);--glass:rgba(13,30,62,.6);--shadow:0 28px 56px -24px rgba(0,0,0,.75);--shadow-sm:0 12px 30px -16px rgba(0,0,0,.65)}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-tap-highlight-color:transparent}
+body{font-family:'Manrope',system-ui,sans-serif!important;background:var(--bg)!important;color:var(--ink)!important;line-height:1.65}
+body:before{background:radial-gradient(900px 520px at 85% -10%,var(--accent-soft),transparent 65%),radial-gradient(700px 480px at -10% 30%,rgba(56,182,255,.13),transparent 65%)!important}
+html.theming body,html.theming body *,html.theming body *::before,html.theming body *::after{transition:background-color .65s ease,color .65s ease,border-color .65s ease,box-shadow .65s ease,fill .65s ease,stroke .65s ease!important}
+h1,h2,h3,h4,.brand,.brand-name,.footer-brand{font-family:'Sora','Manrope',sans-serif!important;letter-spacing:-.02em}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue)!important;outline-offset:3px}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;z-index:2000;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));border-radius:0 3px 3px 0}
+#particles-js{opacity:.28!important}
+html[data-theme="light"] #particles-js{opacity:.14!important}
+
+/* header / nav — same as main site */
+.site-header,.navbar{background:var(--nav)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+.brand,.brand-name,.nav-brand a{color:var(--ink)!important;text-decoration:none}
+.brand-name span,.brand-accent,.brand span span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.brand small,.brand-name small{color:var(--muted)!important}
+.brand-mark,.brand-symbol{width:40px;height:40px;border:0!important;border-radius:12px!important;background:linear-gradient(145deg,var(--cyan),var(--blue) 55%,var(--violet))!important;color:#fff!important;font-family:'Sora',sans-serif;font-weight:800;box-shadow:0 10px 22px -10px rgba(29,111,242,.8)}
+.nav-links a{color:var(--muted)!important;font-weight:700}
+.nav-links a:hover,.nav-links a.active,.nav-links a[aria-current]{color:var(--ink)!important;background:var(--accent-soft)}
+.hamburger,.menu-toggle{border:1px solid var(--line)!important;background:var(--glass)!important;color:var(--ink)!important;border-radius:13px!important}
+.hamburger span,.menu-toggle span{background:var(--ink)!important}
+@media(max-width:768px){.nav-links{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)}}
+
+/* animated theme toggle — copied from main site */
+.theme-btn{width:62px;height:36px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(135deg,#bfe0ff,#e8f3ff);cursor:pointer;position:relative;flex:none;margin-left:8px;overflow:hidden;transition:background .6s,border-color .6s,transform .2s;padding:0}
+.theme-btn:active{transform:scale(.93)}
+.theme-btn .knob{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#ffd76a,#ff9f2e);display:grid;place-items:center;color:#fff;box-shadow:0 4px 12px -4px rgba(255,159,46,.9);transition:transform .6s var(--spring),background .6s}
+.theme-btn .knob svg{transition:transform .6s var(--spring),opacity .3s}
+.theme-btn .moon{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:rotate(-90deg) scale(.5)}
+html[data-theme="dark"] .theme-btn,.theme-btn.is-dark{background:linear-gradient(135deg,#0a2150,#123a8a);border-color:#274a8f}
+html[data-theme="dark"] .theme-btn .knob,.theme-btn.is-dark .knob{transform:translateX(26px);background:linear-gradient(145deg,#dbe9ff,#8fb6ff);box-shadow:0 4px 14px -4px rgba(120,170,255,.9);color:#173a7d}
+html[data-theme="dark"] .theme-btn .sun,.theme-btn.is-dark .sun{opacity:0;transform:rotate(90deg) scale(.5)}
+html[data-theme="dark"] .theme-btn .moon,.theme-btn.is-dark .moon{opacity:1;transform:none}
+.theme-btn .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe4ff;opacity:0;transition:opacity .5s .15s}
+html[data-theme="dark"] .theme-btn .star,.theme-btn.is-dark .star{opacity:1}
+@media(max-width:520px){.theme-btn{width:56px}.theme-btn .knob{width:26px;height:26px}html[data-theme="dark"] .theme-btn .knob,.theme-btn.is-dark .knob{transform:translateX(22px)}}
+
+/* cards, panels, buttons, inputs */
+.tool-card,.article-card,.featured-story,.checker-box,.generator,.pin-card,.about-panel,.about-strip,.art-card,.code-window,.empty-state,.search-box,.search-wrap,.status,.output,.preview,.note-card,.tips>*,.metrics>*{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:var(--shadow-sm)}
+.tool-card:hover,.article-card:hover{border-color:var(--accent)!important;box-shadow:var(--shadow);transform:translateY(-4px)}
+.tool-card p,.article-card p,.hero-description,.hero-intro,.hero p,.post-lead,.post-content p,.about-copy p{color:var(--muted)!important}
+.card-category,.group-index,.eyebrow,.section-kicker,.post-category,.kicker{color:var(--blue)!important}
+.hero h1 span,.gradient,.section-heading h2 span,.about-copy h2 span,.journal-heading h2 span{background:linear-gradient(92deg,var(--cyan),var(--blue) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.btn,.button,.button-primary,.story-cta,.card-link b{background:linear-gradient(135deg,var(--cyan),var(--blue) 55%,var(--blue-dark))!important;color:#fff!important;border:1px solid transparent!important;border-radius:14px;box-shadow:0 16px 32px -14px var(--accent);font-weight:800}
+.btn:hover,.button:hover{transform:translateY(-2px);box-shadow:0 22px 38px -16px var(--accent)}
+.btn-secondary,.btn.ghost,.text-button,.filter{background:var(--glass)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none}
+.filter.active{background:linear-gradient(135deg,var(--cyan),var(--blue))!important;color:#fff!important;border-color:transparent!important}
+input,textarea,select{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--accent-soft)!important;outline:none}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+kbd{background:var(--surface)!important;color:var(--muted)!important;border:1px solid var(--line)!important}
+a{color:var(--blue)}
+.nav-links a,.brand,.brand-name,.tool-card,.article-card,.featured-story,.footer-brand,.text-link,.about-link{color:inherit}
+.text-link,.about-link,.card-link,.post-content a,.breadcrumbs a,.post-footer a{color:var(--blue)!important;font-weight:800}
+.tool-icon,.note-icon,.visual-symbol{background:var(--accent-soft)!important;color:var(--blue)!important}
+.card-number,.visual-number,.group-count,.tool-total span,.journal-total span{color:var(--muted)!important}
+.tool-total strong,.journal-total strong{color:var(--blue)!important}
+section[style] h2,section[style] h3{color:var(--ink)!important}
+[style*="color:#8fa0b8"],[style*="color: #8fa0b8"]{color:var(--muted)!important}
+.post-content h2,.post-title{color:var(--ink)!important}
+.post-meta,.breadcrumbs{color:var(--muted)!important}
+.code-body,.art-code{color:var(--ink)!important}
+.window-bar,.art-window,.window-status,.art-status{color:var(--muted)!important;border-color:var(--line)!important}
+.float-chip,.float-note{background:var(--glass)!important;border:1px solid var(--line)!important;color:var(--ink)!important;backdrop-filter:blur(8px)}
+.hero-tags span,.hero-meta,.hero-footnote,.hero-note{color:var(--muted)!important}
+footer,.site-footer{background:var(--surface)!important;border-top:1px solid var(--line)!important;color:var(--muted)!important}
+.footer-brand{color:var(--ink)!important}
+.footer-brand span{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.reveal{transform:none!important;transition:none!important}}
+/* toggle sits right of nav links like main site; hamburger last on phone */
+.nav-wrap,.nav-container{display:flex;align-items:center}
+.nav-wrap .nav-links,.nav-container .nav-links{order:2;margin-left:auto}
+.nav-wrap .theme-btn,.nav-container .theme-btn{order:3}
+.nav-wrap .hamburger,.nav-container .hamburger,.nav-wrap .menu-toggle,.nav-container .menu-toggle{order:4;margin-left:8px}
+@media(max-width:768px){.nav-wrap .theme-btn,.nav-container .theme-btn{margin-left:auto}.nav-wrap .nav-links,.nav-container .nav-links{margin-left:0}}
+.control-card,.option,.option-card,.result-card,.info-card,.feature-card{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+.control-card label,.option label,.options-grid label{color:var(--muted)!important}
+h1,h2,h3,h4{color:var(--ink)}
